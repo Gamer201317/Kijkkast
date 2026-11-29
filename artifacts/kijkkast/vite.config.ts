@@ -12,8 +12,9 @@ if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
-const repositoryName = process.env.GITHUB_REPOSITORY?.split('/')[1];
-const githubPagesBase = repositoryName ? `/${repositoryName}/` : '/';
+const [repositoryOwner, repositoryName] = (process.env.GITHUB_REPOSITORY ?? '').split('/');
+const isGitHubUserSite = repositoryName === `${repositoryOwner}.github.io`;
+const githubPagesBase = repositoryName && !isGitHubUserSite ? `/${repositoryName}/` : '/';
 const basePath = process.env.BASE_PATH || githubPagesBase;
 
 export default defineConfig({

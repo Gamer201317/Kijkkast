@@ -58,7 +58,9 @@ jobs:
             echo "Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY as GitHub Actions variables."
             exit 1
           fi
-          if [ -f artifacts/kijkkast/public/CNAME ]; then
+          REPOSITORY_NAME="${GITHUB_REPOSITORY#*/}"
+          REPOSITORY_OWNER="${GITHUB_REPOSITORY%%/*}"
+          if [ -f artifacts/kijkkast/public/CNAME ] || [ "$REPOSITORY_NAME" = "$REPOSITORY_OWNER.github.io" ]; then
             export BASE_PATH="/"
           else
             export BASE_PATH="/${GITHUB_REPOSITORY#*/}/"
