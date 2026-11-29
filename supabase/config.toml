@@ -1,0 +1,7 @@
+project_id = "kijkkast"
+
+[functions.provider-settings]
+verify_jwt = true
+
+[functions.catalog]
+verify_jwt = true

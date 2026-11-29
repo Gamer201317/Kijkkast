@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Kijkkast"
+description = "Een persoonlijke collectie-app voor films, series, muziek en boeken met accounts, privécollecties en providerinstellingen die ook via GitHub Pages werkt."
+version = "1.0.0"
+id = "artifacts/kijkkast"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22293
+
+[services.development]
+run = "pnpm --filter @workspace/kijkkast run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/kijkkast", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/kijkkast/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22293"
+BASE_PATH = "/"
